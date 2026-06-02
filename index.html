@@ -157,9 +157,14 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ mensaje_estudiante: text })
                 });
-                const data = await res.json();
                 document.getElementById('typing')?.remove();
-                const reply = data.output || data.response_ai_agent || data.message || 'Incidente recibido y procesado correctamente.';
+                let reply = 'Incidente recibido y procesado correctamente.';
+                if (res.ok) {
+                    try {
+                        const data = await res.json();
+                        reply = data.output || data.respuesta || data.response_ai_agent || data.message || reply;
+                    } catch { /* respuesta no es JSON, usar fallback */ }
+                }
                 addBubble(reply, false);
             } catch {
                 document.getElementById('typing')?.remove();

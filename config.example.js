@@ -1,3 +1,3 @@
 const CONFIG = {
-    N8N_WEBHOOK_URL: 'https://tu-instancia-n8n.cloud/webhook/tu-ruta-aqui'
+    N8N_WEBHOOK_URL: 'YOUR_N8N_WEBHOOK_URL_HERE'
 };
